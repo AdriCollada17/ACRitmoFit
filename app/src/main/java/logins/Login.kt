@@ -43,7 +43,7 @@ fun Login() {
             Spacer(modifier = Modifier.height(70.dp))
 
             Text(
-                text = "Regístrate",
+                text = "Inicia Sesión",
                 fontWeight = FontWeight.Bold,
                 style = TextStyle(
                     fontSize = 25.sp,
@@ -51,28 +51,6 @@ fun Login() {
             )
 
             Spacer(modifier = Modifier.height(20.dp))
-
-            var mail by remember { mutableStateOf("") }
-            TextField(
-                value = mail,
-                onValueChange = { mail = it },
-                label = { Text("Correo electrónico") },
-                singleLine = true,
-                maxLines = 1
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            var name by remember { mutableStateOf("") }
-            TextField(
-                value = name,
-                onValueChange = { name = it },
-                label = { Text("Nombre y apellidos") },
-                singleLine = true,
-                maxLines = 1
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
 
             var user by remember { mutableStateOf("") }
             TextField(
@@ -95,18 +73,6 @@ fun Login() {
                 maxLines = 1
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
-
-            var pw2 by remember { mutableStateOf("") }
-            TextField(
-                value = pw2,
-                onValueChange = { newPassword -> pw2 = newPassword },
-                label = { Text("Repite la contraseña") },
-                visualTransformation = PasswordVisualTransformation(),
-                singleLine = true,
-                maxLines = 1
-            )
-
             Spacer(modifier = Modifier.height(50.dp))
 
             Button(onClick = {},
@@ -117,7 +83,7 @@ fun Login() {
                     disabledContainerColor = Color.Gray
                 )
             ) {
-                Text("Regístrate")
+                Text("Inicia Sesión")
             }
         }
     }

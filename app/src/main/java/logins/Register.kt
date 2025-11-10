@@ -106,7 +106,6 @@ fun Register() {
                 singleLine = true,
                 maxLines = 1
             )
-
             Spacer(modifier = Modifier.height(50.dp))
 
             Button(onClick = {},
