@@ -20,8 +20,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
 fun Login(loginScreenViewModel: LoginScreenViewModel = viewModel()) {
-    val username by loginScreenViewModel.username.collectAsState()
-    val password by loginScreenViewModel.password.collectAsState()
+    val user by loginScreenViewModel.user.collectAsState()
+    val pw by loginScreenViewModel.pw.collectAsState()
 
     Scaffold(
         modifier = Modifier.fillMaxSize()

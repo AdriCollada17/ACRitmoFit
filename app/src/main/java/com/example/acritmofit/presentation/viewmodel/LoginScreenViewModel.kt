@@ -6,18 +6,18 @@ import kotlinx.coroutines.flow.StateFlow
 
 class LoginScreenViewModel : ViewModel() {
     // var username by remember{ mutableStateOf("") }
-    private val _username = MutableStateFlow("")
-    val username: StateFlow<String> = _username
+    private val _user = MutableStateFlow("")
+    val user: StateFlow<String> = _user
 
-    private val _password = MutableStateFlow("")
-    val password: StateFlow<String> = _password
+    private val _pw = MutableStateFlow("")
+    val pw: StateFlow<String> = _pw
 
 
-    fun setUsername(username: String) {
-        _username.value = username
+    fun setUser(user: String) {
+        _user.value = user
     }
 
-    fun setPassword(password: String) {
-        _password.value = password
+    fun setPw(pw: String) {
+        _pw.value = pw
     }
 }

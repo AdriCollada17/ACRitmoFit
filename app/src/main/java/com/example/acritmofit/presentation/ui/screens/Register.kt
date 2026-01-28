@@ -15,9 +15,18 @@ import com.example.acritmofit.R
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.acritmofit.presentation.viewmodel.LoginScreenViewModel
+import com.example.acritmofit.presentation.viewmodel.RegisterScreenViewModel
 
 @Composable
-fun Register() {
+fun Register(registerScreenViewModel: RegisterScreenViewModel = viewModel()) {
+    val email by registerScreenViewModel.email.collectAsState()
+    val name by registerScreenViewModel.name.collectAsState()
+    val user by registerScreenViewModel.user.collectAsState()
+    val pw by registerScreenViewModel.pw.collectAsState()
+    val pw2 by registerScreenViewModel.pw2.collectAsState()
+
     Scaffold(
         modifier = Modifier.fillMaxSize()
     ) { innerPadding ->
@@ -49,10 +58,10 @@ fun Register() {
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            var mail by remember { mutableStateOf("") }
+            var email by remember { mutableStateOf("") }
             TextField(
-                value = mail,
-                onValueChange = { mail = it },
+                value = email,
+                onValueChange = { email = it },
                 label = { Text("Correo electrónico") },
                 singleLine = true,
                 maxLines = 1
