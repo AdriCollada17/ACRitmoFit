@@ -1,8 +1,7 @@
-package logins
+package com.example.acritmofit.presentation.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -10,17 +9,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.acritmofit.R
-import androidx.compose.material3.CheckboxDefaults.colors
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun Login() {
+fun Register() {
     Scaffold(
         modifier = Modifier.fillMaxSize()
     ) { innerPadding ->
@@ -43,7 +40,7 @@ fun Login() {
             Spacer(modifier = Modifier.height(70.dp))
 
             Text(
-                text = "Inicia Sesión",
+                text = "Regístrate",
                 fontWeight = FontWeight.Bold,
                 style = TextStyle(
                     fontSize = 25.sp,
@@ -51,6 +48,28 @@ fun Login() {
             )
 
             Spacer(modifier = Modifier.height(20.dp))
+
+            var mail by remember { mutableStateOf("") }
+            TextField(
+                value = mail,
+                onValueChange = { mail = it },
+                label = { Text("Correo electrónico") },
+                singleLine = true,
+                maxLines = 1
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            var name by remember { mutableStateOf("") }
+            TextField(
+                value = name,
+                onValueChange = { name = it },
+                label = { Text("Nombre y apellidos") },
+                singleLine = true,
+                maxLines = 1
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
 
             var user by remember { mutableStateOf("") }
             TextField(
@@ -73,6 +92,17 @@ fun Login() {
                 maxLines = 1
             )
 
+            Spacer(modifier = Modifier.height(10.dp))
+
+            var pw2 by remember { mutableStateOf("") }
+            TextField(
+                value = pw2,
+                onValueChange = { newPassword -> pw2 = newPassword },
+                label = { Text("Repite la contraseña") },
+                visualTransformation = PasswordVisualTransformation(),
+                singleLine = true,
+                maxLines = 1
+            )
             Spacer(modifier = Modifier.height(50.dp))
 
             Button(onClick = {},
@@ -83,7 +113,7 @@ fun Login() {
                     disabledContainerColor = Color.Gray
                 )
             ) {
-                Text("Inicia Sesión")
+                Text("Regístrate")
             }
         }
     }
@@ -92,6 +122,7 @@ fun Login() {
 
 @Preview(showBackground = true)
 @Composable
-fun LoginPreview() {
-    Login()
+fun RegisterPreview() {
+    Register()
 }
+

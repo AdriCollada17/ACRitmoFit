@@ -1,4 +1,4 @@
-package com.example.acritmofit.ui.theme
+package com.example.acritmofit.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 
