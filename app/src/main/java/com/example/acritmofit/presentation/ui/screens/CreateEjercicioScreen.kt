@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -16,11 +17,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
 import com.example.acritmofit.presentation.viewmodel.CreateEjercicioViewModel
 
 
 @Composable
-fun CreateEjercicioViewModel(CreateEjercicioViewModel: CreateEjercicioViewModel = viewModel()) {
+fun CreateEjercicioScreen(CreateEjercicioViewModel: CreateEjercicioViewModel = viewModel()) {
     val task by CreateEjercicioViewModel.task.collectAsState()
 
     Scaffold(
@@ -34,7 +37,8 @@ fun CreateEjercicioViewModel(CreateEjercicioViewModel: CreateEjercicioViewModel 
                 value = task.nombre,
                 onValueChange = {
                     CreateEjercicioViewModel.setNombre(it)
-                }
+                },
+                        label = { Text("Nombre") }
             )
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -43,7 +47,8 @@ fun CreateEjercicioViewModel(CreateEjercicioViewModel: CreateEjercicioViewModel 
                 value = task.descripcion,
                 onValueChange = {
                     CreateEjercicioViewModel.setDescripcion(it)
-                }
+                },
+                label = { Text("Descripcion") }
             )
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -52,7 +57,8 @@ fun CreateEjercicioViewModel(CreateEjercicioViewModel: CreateEjercicioViewModel 
                 value = task.musculo,
                 onValueChange = {
                     CreateEjercicioViewModel.setMusculo(it)
-                }
+                },
+                label = { Text("Músculo") }
             )
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -61,15 +67,28 @@ fun CreateEjercicioViewModel(CreateEjercicioViewModel: CreateEjercicioViewModel 
                 value = task.repeticiones,
                 onValueChange = {
                     CreateEjercicioViewModel.setRepeticiones(it)
-                }
+                },
+                label = { Text("Repeticiones") }
             )
+            Spacer(modifier = Modifier.height(16.dp))
 
-            Button(
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-                onClick = { CreateEjercicioViewModel.save() }
+            Button(modifier = Modifier.align(Alignment.CenterHorizontally),
+                onClick = {CreateEjercicioViewModel.save()},
+                colors = ButtonColors(
+                    containerColor = Color.Black,
+                    contentColor = Color.White,
+                    disabledContentColor = Color.Gray,
+                    disabledContainerColor = Color.Gray
+                )
             ) {
-                Text("Guardar")
+                Text("Añadir")
             }
         }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun CreateEjercicioScreenPreview() {
+    CreateEjercicioScreen()
 }

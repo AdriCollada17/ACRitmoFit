@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -16,6 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
 import com.example.acritmofit.presentation.viewmodel.UpdateEjercicioViewModel
 
 
@@ -70,14 +73,24 @@ fun UpdateEjercicioScreen(UpdateEjercicioViewModel: UpdateEjercicioViewModel = v
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            Button(
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-                onClick = {
-                    UpdateEjercicioViewModel.save()
-                }
+            Button(modifier = Modifier.align(Alignment.CenterHorizontally),
+                onClick = {UpdateEjercicioViewModel.save()},
+                colors = ButtonColors(
+                    containerColor = Color.Black,
+                    contentColor = Color.White,
+                    disabledContentColor = Color.Gray,
+                    disabledContainerColor = Color.Gray
+                )
             ) {
                 Text("Actualizar")
             }
         }
     }
 }
+@Preview(showBackground = true)
+@Composable
+fun UpdateEjercicioScreenPreview() {
+    UpdateEjercicioScreen()
+}
+
+
