@@ -17,9 +17,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.acritmofit.presentation.viewmodel.LoginScreenViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
+import com.example.acritmofit.presentation.navigation.Screen
 
 @Composable
-fun Login(loginScreenViewModel: LoginScreenViewModel = viewModel()) {
+fun Login(navController: NavController, loginScreenViewModel: LoginScreenViewModel = viewModel()) {
     val user by loginScreenViewModel.user.collectAsState()
     val pw by loginScreenViewModel.pw.collectAsState()
 
@@ -76,7 +78,7 @@ fun Login(loginScreenViewModel: LoginScreenViewModel = viewModel()) {
 
             Spacer(modifier = Modifier.height(50.dp))
 
-            Button(onClick = {},
+            Button(onClick = {navController.navigate(Screen.Ejercicios.route)},
                 colors = ButtonColors(
                     containerColor = Color.Black,
                     contentColor = Color.White,
@@ -89,10 +91,4 @@ fun Login(loginScreenViewModel: LoginScreenViewModel = viewModel()) {
             }
         }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun LoginPreview() {
-    Login()
 }

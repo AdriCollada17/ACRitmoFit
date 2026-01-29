@@ -20,8 +20,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.acritmofit.presentation.viewmodel.CreateEjercicioViewModel
-
-
 @Composable
 fun CreateEjercicioScreen(CreateEjercicioViewModel: CreateEjercicioViewModel = viewModel()) {
     val task by CreateEjercicioViewModel.task.collectAsState()

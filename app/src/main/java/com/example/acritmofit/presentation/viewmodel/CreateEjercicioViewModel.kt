@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 class CreateEjercicioViewModel : ViewModel() {
+
     private val _ejercicio = MutableStateFlow<Ejercicio>(
         Ejercicio("", "", "","")
     )

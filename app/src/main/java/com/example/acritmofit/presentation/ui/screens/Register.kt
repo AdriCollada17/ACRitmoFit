@@ -16,11 +16,13 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
+import com.example.acritmofit.presentation.navigation.Screen
 import com.example.acritmofit.presentation.viewmodel.LoginScreenViewModel
 import com.example.acritmofit.presentation.viewmodel.RegisterScreenViewModel
 
 @Composable
-fun Register(registerScreenViewModel: RegisterScreenViewModel = viewModel()) {
+fun Register(navController: NavController, registerScreenViewModel: RegisterScreenViewModel = viewModel()) {
     val email by registerScreenViewModel.email.collectAsState()
     val name by registerScreenViewModel.name.collectAsState()
     val user by registerScreenViewModel.user.collectAsState()
@@ -114,7 +116,7 @@ fun Register(registerScreenViewModel: RegisterScreenViewModel = viewModel()) {
             )
             Spacer(modifier = Modifier.height(50.dp))
 
-            Button(onClick = {},
+            Button(onClick = {navController.navigate(Screen.Ejercicios.route)},
                 colors = ButtonColors(
                     containerColor = Color.Black,
                     contentColor = Color.White,
@@ -126,12 +128,5 @@ fun Register(registerScreenViewModel: RegisterScreenViewModel = viewModel()) {
             }
         }
     }
-}
-
-
-@Preview(showBackground = true)
-@Composable
-fun RegisterPreview() {
-    Register()
 }
 
