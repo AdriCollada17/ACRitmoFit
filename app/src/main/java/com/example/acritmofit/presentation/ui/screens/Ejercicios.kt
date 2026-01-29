@@ -37,14 +37,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavController
 import com.example.acritmofit.data.model.Ejercicio
+import com.example.acritmofit.presentation.ui.components.ActionsMenu
 import com.example.acritmofit.presentation.viewmodel.EjerciciosViewModel
 
 
 @Composable
-fun Ejercicios(navController: NavController, EjerciciosViewModel: EjerciciosViewModel = viewModel()) {
+fun Ejercicios(navController: NavController, id: String?, EjerciciosViewModel: EjerciciosViewModel = viewModel()) {
     val ejercicios by EjerciciosViewModel.tasks.collectAsState()
 
-    Scaffold { innerPadding ->
+    Scaffold (topBar = {
+        ActionsMenu("Ejercicos", navController)
+    }) { innerPadding ->
         Column(Modifier.padding(innerPadding)) {
             Text("Listado de tareas")
             Spacer(modifier = Modifier.height(16.dp))

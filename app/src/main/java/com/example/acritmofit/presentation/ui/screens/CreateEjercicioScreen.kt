@@ -19,9 +19,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavController
 import com.example.acritmofit.presentation.viewmodel.CreateEjercicioViewModel
 @Composable
-fun CreateEjercicioScreen(CreateEjercicioViewModel: CreateEjercicioViewModel = viewModel()) {
+fun CreateEjercicioScreen(navController: NavController, id: String?, CreateEjercicioViewModel: CreateEjercicioViewModel = viewModel()) {
     val task by CreateEjercicioViewModel.task.collectAsState()
 
     Scaffold(
@@ -83,10 +84,4 @@ fun CreateEjercicioScreen(CreateEjercicioViewModel: CreateEjercicioViewModel = v
             }
         }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun CreateEjercicioScreenPreview() {
-    CreateEjercicioScreen()
 }

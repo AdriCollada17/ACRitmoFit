@@ -23,8 +23,15 @@ fun NavGraph(startDestination: String = Screen.Login.route) {
         composable(Screen.Register.route) {
             Register(navController)
         }
-        composable(Screen.Ejercicios.route) {
-            Ejercicios(navController)
+
+        composable(Screen.Ejercicios.route) { backStackEntry ->
+            val id = backStackEntry.arguments?.getString("id")
+            Ejercicios(navController, id)
+        }
+
+        composable(Screen.CreateEjercicioScreen.route) { backStackEntry ->
+            val id = backStackEntry.arguments?.getString("id")
+            Ejercicios(navController, id)
         }
     }
 }
