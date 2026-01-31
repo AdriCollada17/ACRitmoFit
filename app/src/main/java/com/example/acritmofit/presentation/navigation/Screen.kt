@@ -1,10 +1,12 @@
 package com.example.acritmofit.presentation.navigation
 
 sealed class Screen(val route: String) {
-    data object Login : Screen("home")
-    data object Register : Screen("login")
+    data object Ejercicios : Screen("ejercicios")
+    data object Register : Screen("register")
 
-    data object Ejercicios : Screen("ej")
+    data object Login : Screen("login")
+
+    data object UpdateEjercicioScreen : Screen("edit")
 
     data object CreateEjercicioScreen : Screen("add")
 

@@ -1,10 +1,11 @@
 package com.example.acritmofit.presentation.viewmodel
 
+import androidx.lifecycle.ViewModel
 import com.example.acritmofit.data.model.Ejercicio
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-class EjerciciosViewModel {
+class EjerciciosViewModel : ViewModel() {
     private val _tasks = MutableStateFlow<List<Ejercicio>>(
         listOf(
             Ejercicio("Press inclinado", "Descripción 1", "Pecho", "4x10"),

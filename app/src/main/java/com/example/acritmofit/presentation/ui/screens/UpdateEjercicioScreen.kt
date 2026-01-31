@@ -19,17 +19,19 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavController
+import com.example.acritmofit.presentation.navigation.Screen
+import com.example.acritmofit.presentation.ui.components.ActionsMenu
 import com.example.acritmofit.presentation.viewmodel.UpdateEjercicioViewModel
 
 
 @Composable
-fun UpdateEjercicioScreen(UpdateEjercicioViewModel: UpdateEjercicioViewModel = viewModel()) {
+fun UpdateEjercicioScreen(navController: NavController, UpdateEjercicioViewModel: UpdateEjercicioViewModel = viewModel()) {
     val task by UpdateEjercicioViewModel.task.collectAsState()
 
-    Scaffold(
-        topBar = {
-            Text("Editar ejercicio")
-        }
+    Scaffold(topBar = {
+        ActionsMenu("EDITA TUS EJERCICIOS", navController)
+    }
     ) { innerPadding ->
         Column(Modifier.padding(innerPadding).padding(16.dp)) {
             TextField(
@@ -74,7 +76,7 @@ fun UpdateEjercicioScreen(UpdateEjercicioViewModel: UpdateEjercicioViewModel = v
             Spacer(modifier = Modifier.height(24.dp))
 
             Button(modifier = Modifier.align(Alignment.CenterHorizontally),
-                onClick = {UpdateEjercicioViewModel.save()},
+                onClick = {navController.navigate(Screen.Ejercicios.route)},
                 colors = ButtonColors(
                     containerColor = Color.Black,
                     contentColor = Color.White,
@@ -87,10 +89,4 @@ fun UpdateEjercicioScreen(UpdateEjercicioViewModel: UpdateEjercicioViewModel = v
         }
     }
 }
-@Preview(showBackground = true)
-@Composable
-fun UpdateEjercicioScreenPreview() {
-    UpdateEjercicioScreen()
-}
-
 

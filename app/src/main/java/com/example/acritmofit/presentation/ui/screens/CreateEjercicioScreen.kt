@@ -20,15 +20,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavController
+import com.example.acritmofit.presentation.navigation.Screen
+import com.example.acritmofit.presentation.ui.components.ActionsMenu
 import com.example.acritmofit.presentation.viewmodel.CreateEjercicioViewModel
 @Composable
-fun CreateEjercicioScreen(navController: NavController, id: String?, CreateEjercicioViewModel: CreateEjercicioViewModel = viewModel()) {
+fun CreateEjercicioScreen(navController: NavController, CreateEjercicioViewModel: CreateEjercicioViewModel = viewModel()) {
     val task by CreateEjercicioViewModel.task.collectAsState()
 
-    Scaffold(
-        topBar = {
-            Text("Crear ejercicio")
-        }
+    Scaffold(topBar = {
+        ActionsMenu("AÑADE EJERCICIOS", navController)
+    },
     ) { innerPadding ->
         Column(Modifier.padding(innerPadding)) {
             TextField(
@@ -72,7 +73,7 @@ fun CreateEjercicioScreen(navController: NavController, id: String?, CreateEjerc
             Spacer(modifier = Modifier.height(16.dp))
 
             Button(modifier = Modifier.align(Alignment.CenterHorizontally),
-                onClick = {CreateEjercicioViewModel.save()},
+                onClick = {navController.navigate(Screen.Ejercicios.route)},
                 colors = ButtonColors(
                     containerColor = Color.Black,
                     contentColor = Color.White,

@@ -20,6 +20,9 @@ import androidx.navigation.NavController
 import com.example.acritmofit.presentation.navigation.Screen
 import com.example.acritmofit.presentation.viewmodel.LoginScreenViewModel
 import com.example.acritmofit.presentation.viewmodel.RegisterScreenViewModel
+import androidx.compose.runtime.getValue
+import com.example.acritmofit.presentation.ui.components.ActionsMenu
+import kotlinx.coroutines.launch
 
 @Composable
 fun Register(navController: NavController, registerScreenViewModel: RegisterScreenViewModel = viewModel()) {
@@ -29,7 +32,20 @@ fun Register(navController: NavController, registerScreenViewModel: RegisterScre
     val pw by registerScreenViewModel.pw.collectAsState()
     val pw2 by registerScreenViewModel.pw2.collectAsState()
 
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+
+    val regEnabled by remember {
+        derivedStateOf {
+            email.isNotBlank() && name.isNotBlank() && user.isNotBlank() && pw.isNotBlank() && pw2.isNotBlank() && pw.isNotBlank() == pw2.isNotBlank()
+        }
+    }
+
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        topBar = {
+        ActionsMenu("", navController)
+    },
         modifier = Modifier.fillMaxSize()
     ) { innerPadding ->
 
@@ -60,10 +76,9 @@ fun Register(navController: NavController, registerScreenViewModel: RegisterScre
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            var email by remember { mutableStateOf("") }
             TextField(
                 value = email,
-                onValueChange = { email = it },
+                onValueChange = { registerScreenViewModel.setEmail(it) },
                 label = { Text("Correo electrónico") },
                 singleLine = true,
                 maxLines = 1
@@ -71,10 +86,9 @@ fun Register(navController: NavController, registerScreenViewModel: RegisterScre
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            var name by remember { mutableStateOf("") }
             TextField(
                 value = name,
-                onValueChange = { name = it },
+                onValueChange = { registerScreenViewModel.setName(it) },
                 label = { Text("Nombre y apellidos") },
                 singleLine = true,
                 maxLines = 1
@@ -82,10 +96,9 @@ fun Register(navController: NavController, registerScreenViewModel: RegisterScre
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            var user by remember { mutableStateOf("") }
             TextField(
                 value = user,
-                onValueChange = { user = it },
+                onValueChange = {registerScreenViewModel.setUser(it) },
                 label = { Text("Usuario") },
                 singleLine = true,
                 maxLines = 1
@@ -93,10 +106,9 @@ fun Register(navController: NavController, registerScreenViewModel: RegisterScre
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            var pw by remember { mutableStateOf("") }
             TextField(
                 value = pw,
-                onValueChange = { newPassword -> pw = newPassword },
+                onValueChange = { registerScreenViewModel.setPw(it) },
                 label = { Text("Contraseña") },
                 visualTransformation = PasswordVisualTransformation(),
                 singleLine = true,
@@ -105,18 +117,29 @@ fun Register(navController: NavController, registerScreenViewModel: RegisterScre
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            var pw2 by remember { mutableStateOf("") }
+
             TextField(
                 value = pw2,
-                onValueChange = { newPassword -> pw2 = newPassword },
+                onValueChange = { registerScreenViewModel.setPw2(it) },
                 label = { Text("Repite la contraseña") },
                 visualTransformation = PasswordVisualTransformation(),
                 singleLine = true,
                 maxLines = 1
             )
+            TextButton(
+                onClick = {navController.navigate(Screen.Login.route)}
+            ) {
+                Text("¿Ya tienes una cuenta? Inicia sesión")
+            }
+
             Spacer(modifier = Modifier.height(50.dp))
 
-            Button(onClick = {navController.navigate(Screen.Ejercicios.route)},
+            Button(
+                enabled = regEnabled,
+                onClick = {navController.navigate(Screen.Ejercicios.route)
+                    scope.launch {
+                    snackbarHostState.showSnackbar("Registro válido, entrando...")
+                }},
                 colors = ButtonColors(
                     containerColor = Color.Black,
                     contentColor = Color.White,

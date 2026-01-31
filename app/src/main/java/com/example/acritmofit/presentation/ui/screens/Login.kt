@@ -9,7 +9,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.acritmofit.R
 import androidx.compose.ui.text.TextStyle
@@ -19,13 +18,25 @@ import com.example.acritmofit.presentation.viewmodel.LoginScreenViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.acritmofit.presentation.navigation.Screen
+import com.example.acritmofit.presentation.ui.components.ActionsMenu
+import kotlinx.coroutines.launch
 
 @Composable
 fun Login(navController: NavController, loginScreenViewModel: LoginScreenViewModel = viewModel()) {
     val user by loginScreenViewModel.user.collectAsState()
     val pw by loginScreenViewModel.pw.collectAsState()
-
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val logEnabled by remember {
+        derivedStateOf {
+            user.isNotBlank() && pw.isNotBlank()
+        }
+    }
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        topBar = {
+        ActionsMenu("", navController)
+    },
         modifier = Modifier.fillMaxSize()
     ) { innerPadding ->
         Column(
@@ -55,10 +66,9 @@ fun Login(navController: NavController, loginScreenViewModel: LoginScreenViewMod
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            var user by remember { mutableStateOf("") }
             TextField(
                 value = user,
-                onValueChange = { user = it },
+                onValueChange = { loginScreenViewModel.setUser(it)  },
                 label = { Text("Usuario") },
                 singleLine = true,
                 maxLines = 1
@@ -66,19 +76,29 @@ fun Login(navController: NavController, loginScreenViewModel: LoginScreenViewMod
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            var pw by remember { mutableStateOf("") }
             TextField(
                 value = pw,
-                onValueChange = { newPassword -> pw = newPassword },
+                onValueChange = { loginScreenViewModel.setPw(it)  },
                 label = { Text("Contraseña") },
                 visualTransformation = PasswordVisualTransformation(),
                 singleLine = true,
                 maxLines = 1
             )
 
+            TextButton(
+                onClick = {navController.navigate(Screen.Register.route)}
+            ) {
+                Text("¿No tienes cuenta aún? Regístrate")
+            }
+
             Spacer(modifier = Modifier.height(50.dp))
 
-            Button(onClick = {navController.navigate(Screen.Ejercicios.route)},
+            Button(
+                enabled = logEnabled,
+                onClick = {navController.navigate(Screen.Ejercicios.route)
+                    scope.launch {
+                    snackbarHostState.showSnackbar("Login válido, entrando...")
+                }},
                 colors = ButtonColors(
                     containerColor = Color.Black,
                     contentColor = Color.White,

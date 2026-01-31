@@ -80,6 +80,7 @@ fun ActionsMenu(
                         navController.navigate(Screen.CreateEjercicioScreen.route)
                     }
                 )
+
                 // Línea divisoria entre elementos
                 HorizontalDivider()
                 DropdownMenuItem(
