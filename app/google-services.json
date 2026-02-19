@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "693142049142",
+    "project_id": "acritmofit",
+    "storage_bucket": "acritmofit.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:693142049142:android:fe95a12fadbba9284bea57",
+        "android_client_info": {
+          "package_name": "com.example.acritmofit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDRLyyO2Xf0vPSUFFfypiwG7A0va6MlY4k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
