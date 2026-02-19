@@ -9,7 +9,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.acritmofit.R
 import androidx.compose.ui.text.TextStyle
@@ -18,7 +17,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.acritmofit.presentation.navigation.Screen
-import com.example.acritmofit.presentation.viewmodel.LoginScreenViewModel
 import com.example.acritmofit.presentation.viewmodel.RegisterScreenViewModel
 import androidx.compose.runtime.getValue
 import com.example.acritmofit.presentation.ui.components.ActionsMenu

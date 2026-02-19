@@ -1,11 +1,14 @@
 package com.example.acritmofit.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.acritmofit.data.model.Ejercicio
+import com.example.acritmofit.domain.usecase.AddEjercicioUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
-class CreateEjercicioViewModel : ViewModel() {
+class CreateEjercicioViewModel(val addEjercicioUseCase: AddEjercicioUseCase) : ViewModel() {
 
     private val _ejercicio = MutableStateFlow<Ejercicio>(
         Ejercicio("", "", "","")
@@ -29,6 +32,8 @@ class CreateEjercicioViewModel : ViewModel() {
     }
 
     fun save() {
-
+        viewModelScope.launch {
+            addEjercicioUseCase(task.value)
+        }
     }
 }

@@ -15,16 +15,17 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavController
 import com.example.acritmofit.presentation.navigation.Screen
 import com.example.acritmofit.presentation.ui.components.ActionsMenu
 import com.example.acritmofit.presentation.viewmodel.CreateEjercicioViewModel
+import org.koin.androidx.compose.koinViewModel
+
 @Composable
-fun CreateEjercicioScreen(navController: NavController, CreateEjercicioViewModel: CreateEjercicioViewModel = viewModel()) {
+fun CreateEjercicioScreen(navController: NavController, CreateEjercicioViewModel: CreateEjercicioViewModel = koinViewModel()) {
     val task by CreateEjercicioViewModel.task.collectAsState()
 
     Scaffold(topBar = {
@@ -73,7 +74,9 @@ fun CreateEjercicioScreen(navController: NavController, CreateEjercicioViewModel
             Spacer(modifier = Modifier.height(16.dp))
 
             Button(modifier = Modifier.align(Alignment.CenterHorizontally),
-                onClick = {navController.navigate(Screen.Ejercicios.route)},
+                onClick = {CreateEjercicioViewModel.save()
+                           navController.navigate(Screen.Ejercicios.route)
+                          },
                 colors = ButtonColors(
                     containerColor = Color.Black,
                     contentColor = Color.White,
